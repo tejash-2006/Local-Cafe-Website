@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cream: #F5EFE5;
+  --color-sand: #EAE0D0;
+  --color-espresso: #30271F;
+  --color-ink: #211D19;
+  --color-orange: #F26A21;
+  --color-taupe: #B9A58C;
+  --color-yellow: #E8C76A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F5EFE5;
+    color: #211D19;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-mono);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F26A21;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes lolo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-lolo-marquee {
+  display: flex;
+  width: max-content;
+  animation: lolo-marquee 32s linear infinite;
+}
+
+.marquee-wrap:hover .animate-lolo-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-lolo-marquee {
+    animation: none;
+  }
+}
